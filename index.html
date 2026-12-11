@@ -74,11 +74,11 @@
   /* ---------- app shell (Whop dashboard layout) ---------- */
   #app { display: flex; flex-direction: column; height: 100%; }
   .shell { display: grid; grid-template-columns: 338px 1fr; flex: 1; min-height: 0; }
-  .topbar { height: 62px; flex-shrink: 0; display: grid; grid-template-columns: 338px 1fr 338px; align-items: center;
+  .topbar { height: 70px; flex-shrink: 0; display: grid; grid-template-columns: 338px 1fr 338px; align-items: center;
     border-bottom: 1px solid #1E1E20; background: var(--bg); padding-right: 16px; }
   .brandLogo { display: flex; align-items: center; gap: 10px; padding-left: 8px; font-weight: 700; font-size: 25px; letter-spacing: -0.02em; }
   .brandLogo svg { width: 32px; height: 22px; flex-shrink: 0; }
-  .topSearch { width: 374px; justify-self: center; background: #1A1A1C; border: 1px solid #242427; border-radius: 10px; padding: 9px 12px;
+  .topSearch { width: 374px; justify-self: center; background: #1A1A1C; border: 1px solid #242427; border-radius: 10px; padding: 12px 12px;
     color: var(--muted); display: flex; align-items: center; gap: 10px; }
   .topSearch svg { width: 18px; height: 18px; stroke: var(--muted); fill: none; stroke-width: 2; flex-shrink: 0; }
   .topSearch input { background: transparent; border: 0; outline: none; color: #fff; width: 100%; min-width: 0; font-size: 15px; }
@@ -87,7 +87,7 @@
   .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--orange); display: flex; align-items: center; justify-content: center;
     font-weight: 800; font-size: 15px; color: #fff; box-shadow: 0 0 14px rgba(242,78,30,.45); flex-shrink: 0; }
 
-  aside { border-right: 1px solid #1E1E20; display: flex; flex-direction: column; padding: 10px 10px 16px; background: var(--bg); min-height: 0; overflow: auto; }
+  aside { border-right: 1px solid #1E1E20; display: flex; flex-direction: column; padding: 10px 10px 0; background: var(--bg); min-height: 0; overflow: auto; }
   aside > * { flex-shrink: 0; }
   .bizSwitch { display: grid; grid-template-columns: repeat(4, 74px); gap: 10px; }
   .bizTile { width: 74px; height: 74px; border-radius: 14px; background: #1A1A1C; border: 2px solid transparent; display: flex; align-items: center;
@@ -96,18 +96,19 @@
   .bizTile.on { border-color: rgba(255,255,255,.9); }
   .bizTile.add { color: #C7C7CC; background: #1A1A1C; }
   .bizTile svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .sideBiz { color: #B5B5BA; font-size: 17px; font-weight: 500; padding: 22px 12px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sideBiz { color: #B5B5BA; font-size: 17px; font-weight: 500; padding: 22px 12px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sideLabel { color: var(--muted); font-size: 17px; font-weight: 500; padding: 26px 14px 8px; }
   .nav a { display: flex; align-items: center; gap: 16px; padding: 13px 14px; border-radius: 12px; color: rgba(255,255,255,.95);
     text-decoration: none; font-size: 19px; font-weight: 500; cursor: pointer; transition: background .15s; }
   .nav a:hover { background: rgba(255,255,255,.04); }
   .nav a.on { background: #1E1E20; color: #fff; }
-  .nav svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .nav svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   .nav .navEnd { margin-left: auto; color: #9A9AA0; }
-  .sideBottom { margin-top: auto; border-top: 1px solid #1E1E20; padding-top: 10px; }
+  .sideBottom { margin-top: auto; border-top: 1px solid #1E1E20; padding-top: 14px; }
+  .sideBottom .nav a + a { margin-top: 5px; }
 
   main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-  .content { padding: 44px 50px 40px; overflow: auto; flex: 1; }
+  .content { padding: 56px 55px 40px 50px; overflow: auto; flex: 1; }
   h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 20px; }
   .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
   .label { font-size: 13px; color: var(--muted2); font-weight: 500; letter-spacing: -0.01em; }
@@ -144,40 +145,39 @@
   /* ---------- home (matches the Whop dashboard) ---------- */
   .homeGrid { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 50px; align-items: start; }
   .homeTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
-  .balLabel { font-size: 21px; color: #E5E5E7; font-weight: 500; letter-spacing: -0.01em; }
-  .balFig { font-size: 56px; margin-top: 8px; }
-  .levelPill { width: auto; display: flex; align-items: center; gap: 14px; background: #161618; border: 1px solid #262629; border-radius: 14px; padding: 12px 16px; }
-  .levelBox { width: 38px; height: 38px; border-radius: 9px; background: linear-gradient(160deg, #B5692F, #6B3A1B); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .levelBox svg { width: 24px; height: 24px; stroke: #F5C9A0; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .levelTitle { font-size: 18px; font-weight: 600; }
-  .levelSub { font-size: 15px; color: var(--muted2); margin-top: 1px; white-space: nowrap; }
-  .levelRing { margin-left: auto; width: 30px; height: 30px; flex-shrink: 0; }
+  .balLabel { font-size: 20px; color: #E5E5E7; font-weight: 500; letter-spacing: -0.01em; }
+  .balFig { font-size: 48px; margin-top: 8px; }
+  .levelPill { display: flex; align-items: center; gap: 8px; background: #161618; border: 1px solid #262629; border-radius: 12px; padding: 6px 10px 6px 6px; flex-shrink: 0; }
+  .levelBox { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(160deg, #B5692F, #6B3A1B); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .levelBox svg { width: 20px; height: 20px; stroke: #F5C9A0; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .levelTitle { font-size: 17px; font-weight: 600; white-space: nowrap; }
+  .levelRing { width: 20px; height: 20px; flex-shrink: 0; margin-left: 6px; }
   .levelRing circle { stroke: #2C2C2E; }
-  .chartWrap { height: 190px; margin-top: 90px; }
+  .chartWrap { height: 190px; margin-top: 97px; }
   .chartWrap svg { width: 100%; height: 100%; display: block; }
-  .homeActs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 100px; }
-  .homeAct { height: 52px; border-radius: 12px; background: #1A1A1C; border: 0; color: #fff; font-family: inherit; font-size: 19px; font-weight: 500;
+  .homeActs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 106px; }
+  .homeAct { height: 50px; border-radius: 12px; background: #1A1A1C; border: 0; color: #fff; font-family: inherit; font-size: 19px; font-weight: 500;
     display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; transition: background .15s, transform .1s; }
   .homeAct:hover { background: #222225; }
   .homeAct:active { transform: scale(.98); }
   .homeAct svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .econHead { display: flex; justify-content: space-between; align-items: baseline; margin-top: 80px; }
-  .econHead .title { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+  .econHead { display: flex; justify-content: space-between; align-items: baseline; margin-top: 81px; }
+  .econHead .title { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
   .learnLink { color: #5B8DF9; font-size: 18px; cursor: pointer; }
-  .econCard { margin-top: 18px; background: #161618; border-radius: 14px; padding: 22px; display: flex; align-items: center; gap: 14px; font-size: 18px; color: #C7C7CC; }
+  .econCard { margin-top: 22px; background: #161618; border-radius: 14px; padding: 22px; display: flex; align-items: center; gap: 14px; font-size: 18px; color: #C7C7CC; }
   .econCard svg { width: 24px; height: 24px; stroke: var(--greenText); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   .sideCards { display: flex; flex-direction: column; gap: 30px; }
-  .cardTitle { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 12px; }
+  .cardTitle { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 12px; }
   .cardTitle svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .webCard { position: relative; overflow: hidden; height: 240px; background: #161618; border: 1px solid #262629; border-radius: 20px; padding: 28px 30px; }
-  .globe { position: absolute; left: -92px; bottom: -110px; width: 230px; height: 230px; pointer-events: none; }
-  .webBody { position: absolute; left: 190px; top: 78px; right: 24px; }
+  .globe { position: absolute; left: 0; top: 108px; width: 154px; height: 154px; pointer-events: none; }
+  .webBody { position: absolute; left: 190px; top: 74px; right: 24px; }
   .webBody .t { font-size: 20px; font-weight: 600; }
   .webBody .d { font-size: 16px; color: var(--muted2); margin-top: 8px; line-height: 1.4; }
   .webBody .add { margin-top: 26px; display: inline-flex; align-items: center; gap: 8px; color: #5B8DF9; font-size: 17px; cursor: pointer; }
   .webBody .add svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
-  .balCard { background: #161618; border: 1px solid #262629; border-radius: 20px; padding: 28px 30px; }
-  .balRow { display: flex; align-items: center; justify-content: space-between; margin-top: 26px; font-size: 20px; cursor: pointer; }
+  .balCard { background: #161618; border: 1px solid #262629; border-radius: 20px; padding: 28px 30px 42px; }
+  .balRow { display: flex; align-items: center; justify-content: space-between; margin-top: 30px; font-size: 20px; cursor: pointer; }
   .balRow .lhs { display: flex; align-items: center; gap: 14px; }
   .balRow .amt { display: flex; align-items: center; gap: 8px; font-weight: 600; }
   .flag { width: 40px; height: 28px; flex-shrink: 0; }
@@ -568,20 +568,22 @@ const ICON_PLUS = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
 const ICON_BOX = '<svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
 const ICON_PERSON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>';
 const FLAG_US = `<svg class="flag" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="3" fill="#fff"/><g fill="#B22234"><rect y="0" width="40" height="2.15"/><rect y="4.3" width="40" height="2.15"/><rect y="8.6" width="40" height="2.15"/><rect y="12.9" width="40" height="2.15"/><rect y="17.2" width="40" height="2.15"/><rect y="21.5" width="40" height="2.15"/><rect y="25.8" width="40" height="2.15"/></g><rect width="16" height="15" fill="#3C3B6E"/></svg>`;
-const GLOBE_SVG = `<svg class="globe" viewBox="0 0 230 230" aria-hidden="true">
+const GLOBE_SVG = `<svg class="globe" viewBox="0 0 154 154" aria-hidden="true">
   <defs>
-    <pattern id="globeDots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#8E8E93"/></pattern>
-    <radialGradient id="globeFade" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-    <mask id="globeMask"><circle cx="115" cy="115" r="112" fill="url(#globeFade)"/></mask>
+    <radialGradient id="globeBody" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#17171A"/><stop offset="0.75" stop-color="#0C0C0D"/><stop offset="1" stop-color="#070707"/></radialGradient>
+    <pattern id="globeDots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.55" fill="#4A4A4F"/></pattern>
+    <radialGradient id="globeFade" cx="0.35" cy="0.4" r="0.55"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="0.45" stop-color="#fff" stop-opacity=".45"/><stop offset="0.8" stop-color="#000"/></radialGradient>
+    <mask id="globeMask"><circle cx="77" cy="77" r="76" fill="url(#globeFade)"/></mask>
   </defs>
-  <circle cx="115" cy="115" r="112" fill="url(#globeDots)" mask="url(#globeMask)"/>
+  <circle cx="77" cy="77" r="76" fill="url(#globeBody)"/>
+  <circle cx="77" cy="77" r="76" fill="url(#globeDots)" mask="url(#globeMask)"/>
 </svg>`;
 const CHART_LINE = 'M0 80L36 66L73 72L108 57L146 61L182 47L219 53L256 58L293 42L329 48L368 36L404 43L441 29L477 30L515 21L551 21L588 27L624 30L661 16L698 22L735 9L771 15L808 18L844 7';
 const CHART_SVG = `<svg viewBox="0 0 844 190" preserveAspectRatio="none" aria-hidden="true">
   <defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3A3D" stop-opacity=".55"/><stop offset="1" stop-color="#0E0E0E" stop-opacity="0"/></linearGradient></defs>
   <path d="${CHART_LINE} L844 190 L0 190 Z" fill="url(#chartFill)"/>
-  <path d="${CHART_LINE}" fill="none" stroke="#7C7C80" stroke-width="2" vector-effect="non-scaling-stroke"/>
-  <line x1="0" y1="189" x2="844" y2="189" stroke="#3A3A3D" stroke-width="2" stroke-dasharray="2 7" vector-effect="non-scaling-stroke"/>
+  <path d="${CHART_LINE}" fill="none" stroke="#7C7C80" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <line x1="0" y1="189" x2="844" y2="189" stroke="#3A3A3D" stroke-width="1.5" stroke-dasharray="2 7" vector-effect="non-scaling-stroke"/>
 </svg>`;
 
 function bizTotal(b) { return Number(b.usd || 0) + Number(b.btc || 0) + Number(b.gold || 0); }
@@ -657,11 +659,8 @@ function homeHtml() {
           </div>
           <div class="levelPill">
             <div class="levelBox">${ICON_BOX}</div>
-            <div>
-              <div class="levelTitle">Level 0</div>
-              <div class="levelSub">Get 0% processing fee</div>
-            </div>
-            <svg class="levelRing" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke-width="3"/></svg>
+            <div class="levelTitle">Level 0</div>
+            <svg class="levelRing" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke-width="2"/></svg>
           </div>
         </div>
 
