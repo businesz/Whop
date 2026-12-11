@@ -88,6 +88,7 @@
     font-weight: 800; font-size: 15px; color: #fff; box-shadow: 0 0 14px rgba(242,78,30,.45); flex-shrink: 0; }
 
   aside { border-right: 1px solid #1E1E20; display: flex; flex-direction: column; padding: 10px 10px 16px; background: var(--bg); min-height: 0; overflow: auto; }
+  aside > * { flex-shrink: 0; }
   .bizSwitch { display: grid; grid-template-columns: repeat(4, 74px); gap: 10px; }
   .bizTile { width: 74px; height: 74px; border-radius: 14px; background: #1A1A1C; border: 2px solid transparent; display: flex; align-items: center;
     justify-content: center; cursor: pointer; color: #fff; font-weight: 700; font-size: 20px; transition: border-color .15s; }
@@ -277,6 +278,15 @@
   .modal .row2 .btn { margin-top: 0; }
 
   @media (max-width: 1100px) { .homeGrid { grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; } }
+  @media (max-height: 820px) {
+    .bizSwitch { grid-template-columns: repeat(4, 64px); gap: 8px; }
+    .bizTile { width: 64px; height: 64px; }
+    .sideBiz { padding: 14px 12px 4px; font-size: 16px; }
+    .sideLabel { padding: 16px 14px 6px; font-size: 16px; }
+    .nav a { padding: 10px 14px; font-size: 17px; }
+    .nav svg { width: 22px; height: 22px; }
+    .sideBottom { padding-top: 6px; }
+  }
   @media (max-width: 900px) {
     .topbar { grid-template-columns: 76px 1fr auto; }
     .shell { grid-template-columns: 76px 1fr; }
@@ -322,7 +332,7 @@
     </div>
     <div class="topRight">
       <button class="icon-btn" title="Pinned" aria-label="Pinned"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 5 3 3v2H7v-2l3-3z"/></svg></button>
-      <button class="icon-btn" title="Messages" aria-label="Messages" onclick="go('messages')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></button>
+      <button class="icon-btn" title="Messages" aria-label="Messages" onclick="go('messages')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></button>
       <button class="icon-btn" title="Notifications" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16v-5a6 6 0 00-12 0v5l-2 2h16zM10 21a2 2 0 004 0"/></svg></button>
       <div class="avatar topAvatar" id="meAvatar">?</div>
     </div>
