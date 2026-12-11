@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Whop</title>
+<style>
+  :root { --bg:#0E0E0F; --panel:#151517; --line:#222226; --muted:#8E8E93; --blue:#2563EB; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: #fff; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button, input { font: inherit; }
+  .hidden { display: none !important; }
+  .muted { color: var(--muted); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .field { width: 100%; background: #1C1C1F; border: 1px solid #2A2A2E; border-radius: 12px; padding: 12px 14px; color: #fff; outline: none; margin-top: 10px; }
+  .btn { background: var(--blue); color: #fff; border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 14px; }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .btn.ghost { background: #222226; width: auto; }
+  .err { color: #FF6B6B; font-size: 14px; margin-top: 10px; min-height: 18px; }
+
+  /* login */
+  #login { min-height: 100%; display: flex; align-items: center; justify-content: center; }
+
+  /* app shell */
+  #app { display: grid; grid-template-columns: 240px 1fr; height: 100%; }
+  aside { border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 14px 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 6px 10px 18px; font-weight: 700; font-size: 20px; }
+  .mark { width: 26px; height: 26px; border-radius: 7px; background: #FF4D1C; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #fff; }
+  .sideLabel { color: var(--muted); font-size: 13px; padding: 14px 12px 6px; }
+  .nav a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: #C7C7CC; text-decoration: none; font-size: 16px; cursor: pointer; }
+  .nav a:hover { background: #1A1A1D; }
+  .nav a.on { background: #222226; color: #fff; }
+  .nav svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; flex-shrink: 0; }
+
+  main { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+  header { height: 72px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 14px; padding: 0 22px; }
+  .search { flex: 1; max-width: 520px; margin: 0 auto; background: #1A1A1D; border: 1px solid #232327; border-radius: 12px; padding: 10px 14px; color: var(--muted); display: flex; justify-content: space-between; }
+  .search input { background: transparent; border: 0; outline: none; color: #fff; width: 100%; }
+  .icon-btn { background: transparent; border: 0; color: #C7C7CC; cursor: pointer; padding: 8px; border-radius: 10px; }
+  .me { display: flex; align-items: center; gap: 10px; background: #18181B; border: 1px solid #232327; border-radius: 14px; padding: 6px 12px; font-size: 14px; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: #233663; color: #9EB8FF; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+  .content { padding: 28px 32px; overflow: auto; flex: 1; }
+  h1 { font-size: 34px; margin: 0 0 18px; }
+  .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+  .big { font-size: 44px; font-weight: 700; margin-top: 6px; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); gap: 12px; }
+  .row:last-child { border-bottom: 0; }
+  .sectionTitle { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+
+  /* messages */
+  .chat { display: grid; grid-template-columns: 320px 1fr; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; height: calc(100vh - 170px); min-height: 420px; }
+  .convos { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+  #convoList { overflow: auto; flex: 1; }
+  .convo { padding: 14px 16px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .convo:hover, .convo.on { background: #1A1A1D; }
+  .thread { display: flex; flex-direction: column; min-width: 0; }
+  #thread-body { flex: 1; overflow: auto; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .bubble { max-width: 70%; padding: 9px 13px; border-radius: 16px; background: #222226; font-size: 15px; word-wrap: break-word; white-space: pre-wrap; }
+  .bubble.me { align-self: flex-end; background: var(--blue); }
+  .composer { display: none; gap: 10px; padding: 14px; border-top: 1px solid var(--line); }
+  .composer input { flex: 1; background: #1A1A1D; border: 1px solid #2A2A2E; border-radius: 12px; padding: 12px 14px; color: #fff; outline: none; }
+  .composer .btn { width: auto; margin: 0; }
+  .hint { color: var(--muted); text-align: center; padding: 40px 10px; }
+
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #222226; color: #fff; padding: 10px 16px; border-radius: 12px; z-index: 50; }
+
+  .ticker { display: flex; align-items: center; gap: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; background: #1A1A1D; border: 1px solid #232327; border-radius: 10px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
+  .up { color: #3DDC84; } .down { color: #FF6B6B; }
+  .mapGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; margin-top: 14px; }
+  .mapCell { border-radius: 8px; padding: 10px; min-height: 64px; display: flex; flex-direction: column; justify-content: space-between; font-size: 13px; cursor: default; }
+  .bubbleWrap { position: relative; height: 320px; margin-top: 14px; background: #0B0B0C; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; }
+  .bubble-dot { position: absolute; border-radius: 50%; transform: translate(-50%, 50%); opacity: .85; }
+  .lbRow { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .lbRank { width: 22px; text-align: center; font-weight: 700; color: var(--muted); }
+
+  .commShell { display: grid; grid-template-columns: 260px 1fr; gap: 20px; align-items: start; }
+  .commList .commRow { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; cursor: pointer; }
+  .commList .commRow:hover, .commList .commRow.on { background: #1A1A1D; }
+  .commDot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .commDot.live { background: #3DDC84; }
+  .banner { height: 140px; border-radius: 16px 16px 0 0; background: linear-gradient(135deg, #1b2a52, #0d1024); display: flex; align-items: center; justify-content: center; }
+  .commHead { padding: 18px 22px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 16px 16px; margin-bottom: 0; }
+  .tabRow { display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin-top: 14px; }
+  .tabRow div { padding: 10px 0; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; }
+  .tabRow div.on { color: #fff; border-color: var(--blue); }
+  .starRow { color: #E8B93D; }
+  .review { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .adminShell { display: grid; grid-template-columns: 200px 1fr; gap: 20px; }
+  .adminNav a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: #C7C7CC; text-decoration: none; cursor: pointer; font-size: 15px; }
+  .adminNav a:hover, .adminNav a.on { background: #1A1A1D; color: #fff; }
+  .modalOverlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; z-index: 60; }
+  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; width: min(420px, 92vw); }
+  .modal h3 { margin: 0 0 18px; }
+  .modal .row2 { display: flex; gap: 10px; margin-top: 16px; }
+  .modal .row2 .btn { margin-top: 0; }
+
+  @media (max-width: 900px) {
+    #app { grid-template-columns: 72px 1fr; }
+    .brand span, .nav a span, .sideLabel { display: none; }
+    .grid2, .chat { grid-template-columns: 1fr; }
+    .chat { height: auto; min-height: 0; }
+    .search { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="card" style="width: min(400px, 92vw);">
+    <div style="font-size: 26px; font-weight: 700;">Whop</div>
+    <div class="muted" style="margin-top: 4px;">Log in to your account</div>
+    <form id="loginForm">
+      <input id="li" class="field" placeholder="Username or email" autocomplete="username" />
+      <input id="lp" class="field" type="password" placeholder="Password" autocomplete="current-password" />
+      <button class="btn" id="loginBtn" type="submit">Log in</button>
+      <div class="err" id="loginErr"></div>
+    </form>
+    <div class="muted" style="font-size: 13px; margin-top: 12px;">New here? Create your account in the phone app for now.</div>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <aside>
+    <div class="brand"><div class="mark">W</div><span>Whop</span></div>
+    <div class="sideLabel">Personal</div>
+    <nav class="nav">
+      <a data-page="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+      <a data-page="invest" onclick="go('invest')"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Invest</span></a>
+      <a data-page="messages" onclick="go('messages')"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span>Messages</span></a>
+      <a data-page="partners" onclick="go('partners')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.5-4.5 3.5-4.5S21 17.5 21 20"/></svg><span>Partners</span></a>
+      <a data-page="affiliates" onclick="go('affiliates')"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/></svg><span>Affiliates</span></a>
+      <a data-page="trends" onclick="go('trends')"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg><span>Trends</span></a>
+      <a data-page="communities" onclick="go('communities')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Communities</span></a>
+    </nav>
+    <div class="nav" style="margin-top: auto;">
+      <a data-page="settings" onclick="go('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Settings</span></a>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div class="search"><input id="search" placeholder="Go to page" /><span>Ctrl+K</span></div>
+      <button class="icon-btn" title="Messages" onclick="go('messages')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg></button>
+      <div class="me"><div class="avatar" id="meAvatar">?</div><div id="meName">...</div></div>
+    </header>
+    <div class="content" id="page"></div>
+  </main>
+</div>
+
+<script>
+const API = 'https://whop.samarjeet16009.workers.dev';
+const TOKEN_KEY = 'whop_desk_token';
+
+let me = null;
+let page = 'home';
+let wallet = { usd: 0, btc: 0, gold: 0 };
+let bizList = [];
+let msgs = [];
+let peer = null;
+let retry = null;
+let shownPeer = null;
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function fmt(n) {
+  return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function toast(text) {
+  const d = document.createElement('div');
+  d.className = 'toast';
+  d.textContent = text;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 2500);
+}
+
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const res = await fetch(API + path, { ...opts, headers: { ...headers, ...(opts.headers || {}) } });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (res.status === 401 && token && !path.startsWith('/api/auth/')) {
+    localStorage.removeItem(TOKEN_KEY);
+    location.reload();
+    throw new Error('Please log in again');
+  }
+  if (!res.ok) throw Object.assign(new Error(data.error || ('Error ' + res.status)), { status: res.status });
+  return data;
+}
+
+// ---------- login ----------
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('loginErr');
+  err.textContent = '';
+  clearTimeout(retry);
+  btn.disabled = true;
+  btn.textContent = 'Logging in...';
+  try {
+    const d = await api('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ identifier: document.getElementById('li').value.trim(), password: document.getElementById('lp').value })
+    });
+    localStorage.setItem(TOKEN_KEY, d.token);
+    await start();
+  } catch (ex) {
+    err.textContent = ex.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Log in';
+  }
+});
+
+async function start() {
+  try {
+    const d = await api('/api/auth/me');
+    me = d.user;
+  } catch (e) {
+    if (e.status === 401) {
+      localStorage.removeItem(TOKEN_KEY);
+    } else {
+      document.getElementById('loginErr').textContent = "Can't reach the server. Retrying...";
+      retry = setTimeout(start, 5000);
+    }
+    return;
+  }
+  document.getElementById('loginErr').textContent = '';
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('meName').textContent = me.display_name || me.username;
+  document.getElementById('meAvatar').textContent = (me.username || '?')[0].toUpperCase();
+  await refresh();
+  go('home');
+  setInterval(refresh, 8000);
+}
+
+// ---------- data ----------
+async function refresh() {
+  try {
+    const [w, s, m] = await Promise.all([
+      api('/api/wallet'),
+      api('/api/sync'),
+      api('/api/messages?since=0')
+    ]);
+    wallet = w.balances || wallet;
+    bizList = (s.state && Array.isArray(s.state.businesses)) ? s.state.businesses : [];
+    msgs = m.messages || [];
+    if (page === 'home') render();
+    if (page === 'messages') renderMessages();
+  } catch (e) {
+    // keep the last data on screen
+  }
+}
+
+// ---------- navigation ----------
+function go(p) {
+  page = p;
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.page === p));
+  document.getElementById('page').innerHTML = '';
+  render();
+}
+
+function render() {
+  const el = document.getElementById('page');
+  if (page === 'home') { el.innerHTML = homeHtml(); return; }
+  if (page === 'settings') { el.innerHTML = settingsHtml(); return; }
+  if (page === 'trends') { el.innerHTML = trendsHtml(); return; }
+  if (page === 'communities') { el.innerHTML = communitiesHtml(); return; }
+  if (page === 'messages') {
+    if (!document.getElementById('convoList')) {
+      el.innerHTML = messagesShell();
+      shownPeer = null;
+      if (peer) document.getElementById('composer').style.display = 'flex';
+    }
+    renderMessages();
+    return;
+  }
+  el.innerHTML = placeholderHtml(page);
+}
+
+// ---------- home ----------
+function homeHtml() {
+  const total = [wallet.usd, wallet.btc, wallet.gold, ...bizList.map(b => b.usd)]
+    .reduce((sum, n) => sum + Number(n || 0), 0);
+  const bizRows = bizList.map(b => `
+    <div class="row">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <div class="avatar" style="background:${esc(b.color || '#233663')}; color:${esc(b.textColor || '#fff')};">${esc(b.initial || 'B')}</div>
+        <div>${esc(b.name || 'Business')}</div>
+      </div>
+      <div>${fmt(b.usd)}</div>
+    </div>`).join('');
+  return `
+    <h1>Home</h1>
+    <div class="grid2">
+      <div class="card">
+        <div class="muted">Total balance · All accounts</div>
+        <div class="big">${fmt(total)}</div>
+      </div>
+      <div class="card">
+        <div class="sectionTitle">Balances</div>
+        <div class="row"><div>USD</div><div>${fmt(wallet.usd)}</div></div>
+        <div class="row"><div>Bitcoin</div><div>${fmt(wallet.btc)}</div></div>
+        <div class="row"><div>Gold</div><div>${fmt(wallet.gold)}</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top: 20px;">
+      <div class="sectionTitle">Businesses</div>
+      ${bizRows || '<div class="muted">No businesses yet. Create one in the phone app for now.</div>'}
+    </div>`;
+}
+
+// ---------- messages ----------
+function messagesShell() {
+  return `
+    <h1>Messages</h1>
+    <div class="chat">
+      <div class="convos">
+        <div style="padding: 12px; border-bottom: 1px solid var(--line);">
+          <input class="field" style="margin-top:0;" id="newPeer" placeholder="Start a chat: username" onkeydown="if(event.key==='Enter') openPeer(this.value)" />
+        </div>
+        <div id="convoList"></div>
+      </div>
+      <div class="thread">
+        <div id="thread-body"><div class="hint">Select a conversation</div></div>
+        <div class="composer" id="composer">
+          <input id="msgText" placeholder="Message..." onkeydown="if(event.key==='Enter') sendMsg()" />
+          <button class="btn" onclick="sendMsg()">Send</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderMessages() {
+  const list = document.getElementById('convoList');
+  const body = document.getElementById('thread-body');
+  if (!list || !body) return;
+
+  const latest = new Map();
+  msgs.forEach(m => {
+    const cur = latest.get(m.peer_username);
+    if (!cur || m.created_at > cur.created_at) {
+      latest.set(m.peer_username, { peer: m.peer_username, name: m.peer_display_name || m.peer_username, last: m.text, created_at: m.created_at });
+    }
+  });
+  const convos = [...latest.values()].sort((a, b) => b.created_at - a.created_at);
+  list.innerHTML = convos.map(c => `
+    <div class="convo ${c.peer === peer ? 'on' : ''}" data-peer="${esc(c.peer)}" onclick="openPeer(this.dataset.peer)">
+      <div style="font-weight:600;">${esc(c.name)}</div>
+      <div class="muted" style="font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(c.last)}</div>
+    </div>`).join('') || '<div class="hint">No messages yet</div>';
+
+  if (!peer) return;
+  const stick = shownPeer !== peer || body.scrollHeight - body.scrollTop - body.clientHeight < 60;
+  const top = body.scrollTop;
+  shownPeer = peer;
+  const thread = msgs.filter(m => m.peer_username === peer);
+  body.innerHTML = thread.map(m => `<div class="bubble ${m.from_me ? 'me' : ''}">${esc(m.text)}</div>`).join('')
+    || '<div class="hint">No messages yet. Say hello.</div>';
+  body.scrollTop = stick ? body.scrollHeight : top;
+}
+
+function openPeer(name) {
+  const clean = String(name || '').trim().replace(/^@/, '').toLowerCase();
+  if (!clean) return;
+  peer = clean;
+  document.getElementById('composer').style.display = 'flex';
+  renderMessages();
+  api('/api/messages/read', { method: 'POST', body: JSON.stringify({ peer_username: clean }) }).catch(() => {});
+}
+
+async function sendMsg() {
+  const input = document.getElementById('msgText');
+  const text = input.value.trim();
+  if (!text || !peer) return;
+  input.value = '';
+  try {
+    const d = await api('/api/messages', { method: 'POST', body: JSON.stringify({ to_username: peer, text }) });
+    msgs.push(d.message);
+    shownPeer = null;
+    renderMessages();
+  } catch (e) {
+    toast(e.message);
+    input.value = text;
+  }
+}
+
+// ---------- settings ----------
+function settingsHtml() {
+  return `
+    <h1>Settings</h1>
+    <div class="card" style="max-width: 560px;">
+      <div class="row"><div><div class="muted">Username</div><div>@${esc(me.username)}</div></div></div>
+      <div class="row"><div><div class="muted">Email</div><div>${esc(me.email || '—')}</div></div></div>
+      <div style="margin-top: 16px;"><button class="btn ghost" onclick="logout()">Log out</button></div>
+    </div>`;
+}
+
+async function logout() {
+  try { await api('/api/auth/logout', { method: 'POST' }); } catch (e) {}
+  localStorage.removeItem(TOKEN_KEY);
+  location.reload();
+}
+
+// ---------- trends ----------
+const trendIndustries = [
+  { name: 'AI tooling', pct: 41.2, rev: '14.2M' },
+  { name: 'Fitness coaching', pct: 18.7, rev: '6.1M' },
+  { name: 'Trading signals', pct: -9.4, rev: '3.8M' },
+  { name: 'Video editing', pct: 12.3, rev: '2.9M' },
+  { name: 'Course creators', pct: 7.5, rev: '9.4M' },
+  { name: 'Design templates', pct: -4.1, rev: '1.6M' },
+];
+const marketMap = [
+  { name: 'Lead generation', pct: 9.1 }, { name: 'Ad creative agency', pct: 7.1 },
+  { name: 'Software development', pct: 39.4 }, { name: 'Travel planning', pct: 77.5 },
+  { name: 'Performance marketing', pct: 16.9 }, { name: 'Done-for-you builds', pct: 16.2 },
+  { name: 'Video production', pct: 49.2 }, { name: 'Copywriting', pct: 45.4 },
+  { name: 'Functional medicine', pct: -19.1 }, { name: 'Influencer marketing', pct: -36.6 },
+  { name: 'Contract cancellation', pct: 73.3 }, { name: 'Business funding', pct: -56.5 },
+];
+const landscapeBubbles = [
+  { sellers: 8, customers: 40, size: 14, zone: 'opportunity' }, { sellers: 20, customers: 300, size: 28, zone: 'opportunity' },
+  { sellers: 50, customers: 1200, size: 34, zone: 'opportunity' }, { sellers: 90, customers: 50, size: 10, zone: 'competitive' },
+  { sellers: 150, customers: 400, size: 20, zone: 'competitive' }, { sellers: 400, customers: 3000, size: 30, zone: 'crowded' },
+  { sellers: 700, customers: 8000, size: 36, zone: 'crowded' }, { sellers: 300, customers: 900, size: 18, zone: 'crowded' },
+];
+const leaderboard = [
+  { name: 'Fitness coaching business', pct: 122.3 }, { name: 'Electrician training', pct: 131.2 },
+  { name: 'AI automation agency', pct: 7.1 }, { name: 'Market maps', pct: 18.2 }, { name: 'Trends', pct: 5.4 },
+];
+
+function pctSpan(p) {
+  const up = p >= 0;
+  return `<span class="${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${Math.abs(p).toFixed(2)}%</span>`;
+}
+
+function trendsHtml() {
+  const top = trendIndustries[0];
+  const zoneColor = { opportunity: '#3DDC84', competitive: '#E8B93D', crowded: '#FF6B6B' };
+  const bubbles = landscapeBubbles.map(b => `
+    <div class="bubble-dot" style="
+      left:${Math.min(96, 6 + Math.log2(b.sellers) * 11)}%;
+      bottom:${Math.min(94, 6 + Math.log2(b.customers) * 9)}%;
+      width:${b.size}px; height:${b.size}px;
+      background:${zoneColor[b.zone]};"></div>`).join('');
+  const chips = trendIndustries.slice(1).map(t => `<div class="chip">${esc(t.name)} ${pctSpan(t.pct)}</div>`).join('');
+  const mapCells = marketMap.map(c => {
+    const g = Math.max(0, Math.min(1, (c.pct + 60) / 140));
+    const bg = c.pct >= 0 ? `rgba(61,220,132,${0.15 + g * 0.35})` : `rgba(255,107,107,${0.15 + (1 - g) * 0.35})`;
+    return `<div class="mapCell" style="background:${bg};"><div>${esc(c.name)}</div>${pctSpan(c.pct)}</div>`;
+  }).join('');
+  const lbRows = leaderboard.map((l, i) => `
+    <div class="lbRow"><div class="lbRank">${i + 1}</div><div style="flex:1;">${esc(l.name)}</div>${pctSpan(l.pct)}</div>`).join('');
+  return `
+    <h1>Trends</h1>
+    <div class="card ticker">
+      <div style="flex:1;">
+        <div class="sectionTitle">${esc(top.name)} ${pctSpan(top.pct)}</div>
+        <div class="muted" style="margin-top:4px;">$${esc(top.rev)} in gross revenue over the last 30 days</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px;">
+      <div class="sectionTitle">Trending industries</div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">${chips}</div>
+    </div>
+    <div class="card" style="margin-top:20px;">
+      <div class="sectionTitle">Market map · Services</div>
+      <div class="mapGrid">${mapCells}</div>
+    </div>
+    <div class="grid2" style="margin-top:20px;">
+      <div class="card">
+        <div class="sectionTitle">Industry landscape</div>
+        <div class="muted" style="font-size:13px;">Sellers (x) vs customers (y) · bubble size = revenue</div>
+        <div class="bubbleWrap">${bubbles}</div>
+      </div>
+      <div class="card">
+        <div class="sectionTitle">Leaderboard</div>
+        ${lbRows}
+      </div>
+    </div>`;
+}
+
+// ---------- communities ----------
+let commSel = null, commTab = 'home', commAdminPage = 'home', inviteOpen = false;
+const communities = [
+  { id: 'partners', name: 'Community Partners', location: 'Austin, US', online: 197, members: 16624,
+    rating: 4.8, desc: "Learn what you need to thrive as a member. Earn rewards by helping others succeed.",
+    owned: false,
+    reviews: [
+      { name: 'Jordan Lee', handle: '@jlee', stars: 5, text: 'Great community, learned a lot fast.', when: '3 days ago' },
+      { name: 'Amara Osei', handle: '@amara', stars: 4, text: 'Solid content, a bit slow to update.', when: '2 weeks ago' },
+    ] },
+  { id: 'yours', name: 'Your Digital Products', location: 'Newark, US', online: 0, members: 15,
+    rating: null, desc: '', owned: true, reviews: [] },
+];
+
+function commList() {
+  return communities.map(c => `
+    <div class="commRow ${commSel === c.id ? 'on' : ''}" onclick="openComm('${c.id}')">
+      <div class="avatar" style="width:36px;height:36px;">${esc(c.name[0])}</div>
+      <div style="flex:1; min-width:0;">
+        <div style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(c.name)}</div>
+        <div class="muted" style="font-size:13px; display:flex; align-items:center; gap:6px;">
+          <span class="commDot ${c.online > 0 ? 'live' : ''}"></span>${c.online} online
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openComm(id) {
+  commSel = id; commTab = 'home'; commAdminPage = 'home';
+  render();
+}
+
+function communitiesHtml() {
+  const c = communities.find(x => x.id === commSel);
+  return `
+    <h1>Communities</h1>
+    <div class="commShell">
+      <div class="card commList">${commList()}</div>
+      <div>${c ? (c.owned ? commAdminHtml(c) : commViewHtml(c)) : '<div class="card hint">Select a community</div>'}</div>
+    </div>
+    ${inviteOpen ? inviteModalHtml() : ''}`;
+}
+
+function commViewHtml(c) {
+  const stars = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
+  const tabs = ['home', 'products', 'reviews'];
+  let body = '';
+  if (commTab === 'home') {
+    body = `<div class="card" style="margin-top:16px;">${esc(c.desc)}</div>`;
+  } else if (commTab === 'products') {
+    body = `<div class="card hint" style="margin-top:16px;">No products listed yet.</div>`;
+  } else {
+    body = `
+      <div class="card" style="margin-top:16px; text-align:center;">
+        <div class="muted">Overall rating</div>
+        <div class="big">${c.rating ?? '—'} <span class="starRow">★</span></div>
+        <div class="muted">${c.reviews.length} ratings &amp; reviews</div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        ${c.reviews.map(r => `
+          <div class="review">
+            <div style="display:flex; justify-content:space-between;">
+              <div><b>${esc(r.name)}</b> <span class="muted">${esc(r.handle)}</span></div>
+              <div class="muted">${esc(r.when)}</div>
+            </div>
+            <div class="starRow">${stars(r.stars)}</div>
+            <div style="margin-top:6px;">${esc(r.text)}</div>
+          </div>`).join('') || '<div class="hint">No reviews yet.</div>'}
+      </div>`;
+  }
+  return `
+    <div class="banner"><div style="font-size:28px; font-weight:800;">${esc(c.name)}</div></div>
+    <div class="commHead card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <div style="font-size:20px; font-weight:700;">${esc(c.name)}</div>
+          ${c.rating ? `<div class="starRow" style="margin-top:4px;">★ ${c.rating} <span class="muted">(${c.reviews.length} reviews)</span></div>` : ''}
+        </div>
+        <button class="btn ghost" onclick="toast('Joined ' + ${JSON.stringify(c.name)})">Join</button>
+      </div>
+      <div class="muted" style="margin-top:10px;">${esc(c.desc)}</div>
+      <div class="muted" style="margin-top:10px;">${esc(c.location)} · ${c.members.toLocaleString()} joined</div>
+      <div class="tabRow">${tabs.map(t => `<div class="${commTab === t ? 'on' : ''}" onclick="commTab='${t}'; render();">${t[0].toUpperCase() + t.slice(1)}</div>`).join('')}</div>
+    </div>
+    ${body}`;
+}
+
+function commAdminHtml(c) {
+  const pages = [['dashboard', 'Dashboard'], ['home', 'Home'], ['support', 'Support']];
+  let body = '';
+  if (commAdminPage === 'dashboard') {
+    body = `<div class="card"><div class="sectionTitle">Dashboard</div><div class="muted" style="margin-top:8px;">Revenue, members and activity will show up here.</div></div>`;
+  } else if (commAdminPage === 'support') {
+    body = `<div class="card hint">No support requests.</div>`;
+  } else {
+    body = `
+      <div class="banner"><div style="font-size:28px; font-weight:800;">${esc(c.name)}</div></div>
+      <div class="commHead card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div style="font-size:20px; font-weight:700;">${esc(c.name)}</div>
+            <div class="muted" style="margin-top:4px;">Set a description...</div>
+          </div>
+          <button class="btn" style="width:auto;" onclick="inviteOpen=true; render();">Add team +</button>
+        </div>
+        <div class="muted" style="margin-top:10px;">${esc(c.location)} · ${c.members} members</div>
+      </div>`;
+  }
+  return `
+    <div class="adminShell">
+      <nav class="adminNav card">${pages.map(([id, label]) => `<a class="${commAdminPage === id ? 'on' : ''}" onclick="commAdminPage='${id}'; render();">${label}</a>`).join('')}</nav>
+      <div>${body}</div>
+    </div>`;
+}
+
+function inviteModalHtml() {
+  return `
+    <div class="modalOverlay" onclick="if(event.target===this){inviteOpen=false; render();}">
+      <div class="modal">
+        <h3>Invite team member</h3>
+        <div class="muted" style="font-size:13px;">Email or username</div>
+        <input class="field" id="inviteWho" placeholder="name@example.com" />
+        <div class="row2">
+          <button class="btn ghost" style="flex:1;" onclick="inviteOpen=false; render();">Cancel</button>
+          <button class="btn" style="flex:1;" onclick="sendInvite()">Send invite</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function sendInvite() {
+  const who = document.getElementById('inviteWho').value.trim();
+  if (!who) return;
+  inviteOpen = false;
+  render();
+  toast('Invite sent to ' + who);
+}
+
+// ---------- coming soon ----------
+function placeholderHtml(p) {
+  const names = { invest: 'Invest', partners: 'Partners', affiliates: 'Affiliates' };
+  return `<h1>${esc(names[p] || p)}</h1><div class="card hint">Coming soon.</div>`;
+}
+
+// ---------- search ----------
+document.getElementById('search').addEventListener('keydown', (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  if (e.key !== 'Enter' || !q) return;
+  const link = [...document.querySelectorAll('.nav a')].find(a => a.dataset.page.startsWith(q));
+  if (!link) return toast('No page called "' + q + '"');
+  go(link.dataset.page);
+  e.target.value = '';
+});
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && me) {
+    e.preventDefault();
+    document.getElementById('search').focus();
+  }
+});
+
+// ---------- start ----------
+if (localStorage.getItem(TOKEN_KEY)) start();
+</script>
+</body>
+</html>
