@@ -71,38 +71,42 @@
   .logoRow { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; margin-bottom: 34px; }
   .loginTitle { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
 
-  /* ---------- app shell ---------- */
-  #app { display: grid; grid-template-columns: 248px 1fr; height: 100%; }
-  aside { border-right: 1px solid #1E1E20; display: flex; flex-direction: column; padding: 16px 12px; background: var(--bg); }
-  .brand { display: flex; align-items: center; gap: 10px; padding: 6px 10px 18px; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+  /* ---------- app shell (Whop dashboard layout) ---------- */
+  #app { display: flex; flex-direction: column; height: 100%; }
+  .shell { display: grid; grid-template-columns: 338px 1fr; flex: 1; min-height: 0; }
+  .topbar { height: 62px; flex-shrink: 0; display: grid; grid-template-columns: 338px 1fr 338px; align-items: center;
+    border-bottom: 1px solid #1E1E20; background: var(--bg); padding-right: 16px; }
+  .brandLogo { display: flex; align-items: center; gap: 10px; padding-left: 8px; font-weight: 700; font-size: 25px; letter-spacing: -0.02em; }
+  .brandLogo svg { width: 32px; height: 22px; flex-shrink: 0; }
+  .topSearch { width: 374px; justify-self: center; background: #1A1A1C; border: 1px solid #242427; border-radius: 10px; padding: 9px 12px;
+    color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .topSearch svg { width: 18px; height: 18px; stroke: var(--muted); fill: none; stroke-width: 2; flex-shrink: 0; }
+  .topSearch input { background: transparent; border: 0; outline: none; color: #fff; width: 100%; min-width: 0; font-size: 15px; }
+  .topSearch input::placeholder { color: var(--muted); }
+  .topRight { justify-self: end; display: flex; align-items: center; gap: 6px; }
   .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--orange); display: flex; align-items: center; justify-content: center;
     font-weight: 800; font-size: 15px; color: #fff; box-shadow: 0 0 14px rgba(242,78,30,.45); flex-shrink: 0; }
-  .sideLabel { color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; padding: 14px 12px 6px; }
-  .nav a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: var(--muted); text-decoration: none;
-    font-size: 15px; font-weight: 500; cursor: pointer; transition: background .15s, color .15s; }
-  .nav a:hover { background: rgba(255,255,255,.03); color: rgba(255,255,255,.85); }
-  .nav a.on { background: #1C1C1E; color: #fff; }
-  .nav svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-  main { display: flex; flex-direction: column; min-width: 0; height: 100%; }
-  header { height: 68px; border-bottom: 1px solid #1E1E20; display: flex; align-items: center; gap: 12px; padding: 0 22px;
-    background: rgba(14,14,14,.95); backdrop-filter: blur(12px); }
-  .search { flex: 1; max-width: 520px; margin: 0 auto; background: var(--panel2); border-radius: 999px; padding: 10px 16px;
-    color: var(--muted); display: flex; align-items: center; gap: 10px; }
-  .search svg { width: 18px; height: 18px; stroke: var(--muted); fill: none; stroke-width: 2; flex-shrink: 0; }
-  .search input { background: transparent; border: 0; outline: none; color: #fff; width: 100%; font-size: 15px; }
-  .search input::placeholder { color: var(--muted); }
-  .kbd { font-size: 12px; color: var(--muted); border: 1px solid var(--line2); border-radius: 6px; padding: 1px 6px; }
-  .icon-btn { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0;
-    color: rgba(255,255,255,.9); cursor: pointer; border-radius: 999px; transition: background .15s; position: relative; }
-  .icon-btn:hover { background: rgba(255,255,255,.05); }
-  .icon-btn .dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
-  .me { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line2); border-radius: 999px;
-    padding: 5px 14px 5px 5px; font-size: 14px; font-weight: 500; }
-  .avatar { width: 34px; height: 34px; border-radius: 50%; background: #484A4F; color: #fff; display: flex; align-items: center;
-    justify-content: center; font-weight: 500; font-size: 14px; flex-shrink: 0; }
-  .avatar.sq { border-radius: 10px; }
-  .content { padding: 28px 32px 40px; overflow: auto; flex: 1; }
+  aside { border-right: 1px solid #1E1E20; display: flex; flex-direction: column; padding: 10px 10px 16px; background: var(--bg); min-height: 0; overflow: auto; }
+  .bizSwitch { display: grid; grid-template-columns: repeat(4, 74px); gap: 10px; }
+  .bizTile { width: 74px; height: 74px; border-radius: 14px; background: #1A1A1C; border: 2px solid transparent; display: flex; align-items: center;
+    justify-content: center; cursor: pointer; color: #fff; font-weight: 700; font-size: 20px; transition: border-color .15s; }
+  .bizTile:hover { border-color: rgba(255,255,255,.25); }
+  .bizTile.on { border-color: rgba(255,255,255,.9); }
+  .bizTile.add { color: #C7C7CC; background: #1A1A1C; }
+  .bizTile svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sideBiz { color: #B5B5BA; font-size: 17px; font-weight: 500; padding: 22px 12px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sideLabel { color: var(--muted); font-size: 17px; font-weight: 500; padding: 26px 14px 8px; }
+  .nav a { display: flex; align-items: center; gap: 16px; padding: 13px 14px; border-radius: 12px; color: rgba(255,255,255,.95);
+    text-decoration: none; font-size: 19px; font-weight: 500; cursor: pointer; transition: background .15s; }
+  .nav a:hover { background: rgba(255,255,255,.04); }
+  .nav a.on { background: #1E1E20; color: #fff; }
+  .nav svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .nav .navEnd { margin-left: auto; color: #9A9AA0; }
+  .sideBottom { margin-top: auto; border-top: 1px solid #1E1E20; padding-top: 10px; }
+
+  main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .content { padding: 44px 50px 40px; overflow: auto; flex: 1; }
   h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 20px; }
   .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
   .label { font-size: 13px; color: var(--muted2); font-weight: 500; letter-spacing: -0.01em; }
@@ -120,6 +124,63 @@
   .action:hover { background: var(--hover); }
   .action:active { transform: scale(.95); }
   .action svg { width: 24px; height: 24px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .search { flex: 1; max-width: 520px; margin: 0 auto; background: var(--panel2); border-radius: 999px; padding: 10px 16px;
+    color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .search svg { width: 18px; height: 18px; stroke: var(--muted); fill: none; stroke-width: 2; flex-shrink: 0; }
+  .search input { background: transparent; border: 0; outline: none; color: #fff; width: 100%; font-size: 15px; }
+  .search input::placeholder { color: var(--muted); }
+  .kbd { font-size: 12px; color: var(--muted); border: 1px solid #2C2C2E; border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+  .icon-btn { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0;
+    color: rgba(255,255,255,.9); cursor: pointer; border-radius: 999px; transition: background .15s; position: relative; }
+  .icon-btn:hover { background: rgba(255,255,255,.05); }
+  .icon-btn .dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: #484A4F; color: #fff; display: flex; align-items: center;
+    justify-content: center; font-weight: 500; font-size: 14px; flex-shrink: 0; }
+  .avatar.sq { border-radius: 10px; }
+  .topAvatar { width: 44px; height: 44px; border-radius: 12px; margin-left: 10px; font-size: 16px; font-weight: 700; }
+
+  /* ---------- home (matches the Whop dashboard) ---------- */
+  .homeGrid { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 50px; align-items: start; }
+  .homeTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .balLabel { font-size: 21px; color: #E5E5E7; font-weight: 500; letter-spacing: -0.01em; }
+  .balFig { font-size: 56px; margin-top: 8px; }
+  .levelPill { width: auto; display: flex; align-items: center; gap: 14px; background: #161618; border: 1px solid #262629; border-radius: 14px; padding: 12px 16px; }
+  .levelBox { width: 38px; height: 38px; border-radius: 9px; background: linear-gradient(160deg, #B5692F, #6B3A1B); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .levelBox svg { width: 24px; height: 24px; stroke: #F5C9A0; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .levelTitle { font-size: 18px; font-weight: 600; }
+  .levelSub { font-size: 15px; color: var(--muted2); margin-top: 1px; white-space: nowrap; }
+  .levelRing { margin-left: auto; width: 30px; height: 30px; flex-shrink: 0; }
+  .levelRing circle { stroke: #2C2C2E; }
+  .chartWrap { height: 190px; margin-top: 90px; }
+  .chartWrap svg { width: 100%; height: 100%; display: block; }
+  .homeActs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 100px; }
+  .homeAct { height: 52px; border-radius: 12px; background: #1A1A1C; border: 0; color: #fff; font-family: inherit; font-size: 19px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; transition: background .15s, transform .1s; }
+  .homeAct:hover { background: #222225; }
+  .homeAct:active { transform: scale(.98); }
+  .homeAct svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .econHead { display: flex; justify-content: space-between; align-items: baseline; margin-top: 80px; }
+  .econHead .title { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+  .learnLink { color: #5B8DF9; font-size: 18px; cursor: pointer; }
+  .econCard { margin-top: 18px; background: #161618; border-radius: 14px; padding: 22px; display: flex; align-items: center; gap: 14px; font-size: 18px; color: #C7C7CC; }
+  .econCard svg { width: 24px; height: 24px; stroke: var(--greenText); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .sideCards { display: flex; flex-direction: column; gap: 30px; }
+  .cardTitle { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 12px; }
+  .cardTitle svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .webCard { position: relative; overflow: hidden; height: 240px; background: #161618; border: 1px solid #262629; border-radius: 20px; padding: 28px 30px; }
+  .globe { position: absolute; left: -92px; bottom: -110px; width: 230px; height: 230px; pointer-events: none; }
+  .webBody { position: absolute; left: 190px; top: 78px; right: 24px; }
+  .webBody .t { font-size: 20px; font-weight: 600; }
+  .webBody .d { font-size: 16px; color: var(--muted2); margin-top: 8px; line-height: 1.4; }
+  .webBody .add { margin-top: 26px; display: inline-flex; align-items: center; gap: 8px; color: #5B8DF9; font-size: 17px; cursor: pointer; }
+  .webBody .add svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+  .balCard { background: #161618; border: 1px solid #262629; border-radius: 20px; padding: 28px 30px; }
+  .balRow { display: flex; align-items: center; justify-content: space-between; margin-top: 26px; font-size: 20px; cursor: pointer; }
+  .balRow .lhs { display: flex; align-items: center; gap: 14px; }
+  .balRow .amt { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .flag { width: 40px; height: 28px; flex-shrink: 0; }
+  .chev { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
   /* ---------- messages ---------- */
   .chat { display: grid; grid-template-columns: 320px 1fr; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
@@ -215,13 +276,17 @@
   .modal .row2 { display: flex; gap: 10px; margin-top: 16px; }
   .modal .row2 .btn { margin-top: 0; }
 
+  @media (max-width: 1100px) { .homeGrid { grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; } }
   @media (max-width: 900px) {
-    #app { grid-template-columns: 76px 1fr; }
-    .brand span, .nav a span, .sideLabel { display: none; }
-    .nav a { justify-content: center; }
-    .grid2, .chat, .commShell, .adminShell { grid-template-columns: 1fr; }
+    .topbar { grid-template-columns: 76px 1fr auto; }
+    .shell { grid-template-columns: 76px 1fr; }
+    .brandLogo span, .topSearch, .sideBiz, .sideLabel, .bizSwitch, .nav a span { display: none; }
+    .nav a { justify-content: center; padding: 13px 0; }
+    aside { padding: 10px 8px; }
+    .content { padding: 24px 20px; }
+    .homeGrid, .grid2, .chat, .commShell, .adminShell { grid-template-columns: 1fr; }
     .chat { height: auto; min-height: 0; }
-    .search { display: none; }
+    .levelPill { width: auto; }
   }
 </style>
 </head>
@@ -245,37 +310,57 @@
 </section>
 
 <div id="app" class="hidden">
-  <aside>
-    <div class="brand"><div class="mark">W</div><span>Whop</span></div>
-    <div class="sideLabel">Personal</div>
-    <nav class="nav">
-      <a data-page="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span>Home</span></a>
-      <a data-page="invest" onclick="go('invest')"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V8M15 20v-6M20 20V4"/></svg><span>Invest</span></a>
-      <a data-page="messages" onclick="go('messages')"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg><span>Messages</span></a>
-      <a data-page="partners" onclick="go('partners')"><svg viewBox="0 0 24 24"><path d="M11 17l2 2a1 1 0 103-3M14 14l2.5 2.5a1 1 0 103-3l-3.88-3.88a3 3 0 00-4.24 0l-.88.88a1 1 0 11-3-3l2.81-2.81a5.79 5.79 0 017.06-.87l.47.28a2 2 0 001.42.25L21 4M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 103-3M3 4h8"/></svg><span>Partners</span></a>
-      <a data-page="affiliates" onclick="go('affiliates')"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Affiliates</span></a>
-      <a data-page="trends" onclick="go('trends')"><svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 002.5 2.5z"/></svg><span>Trends</span></a>
-      <a data-page="communities" onclick="go('communities')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14.5a6.5 6.5 0 013.5 5.5"/></svg><span>Communities</span></a>
-    </nav>
-    <div class="nav" style="margin-top: auto;">
-      <a data-page="settings" onclick="go('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Settings</span></a>
+  <div class="topbar">
+    <div class="brandLogo">
+      <svg viewBox="0 0 30 21" aria-hidden="true"><path fill="#F24E1E" d="M0 2h7l4 12 4-9 4 9 4-12h7l-9 19h-5l-3-7-3 7h-5z"/></svg>
+      <span>Whop</span>
     </div>
-  </aside>
+    <div class="topSearch">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input id="search" placeholder="Search" autocomplete="off" />
+      <span class="kbd">Ctrl+K</span>
+    </div>
+    <div class="topRight">
+      <button class="icon-btn" title="Pinned" aria-label="Pinned"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 5 3 3v2H7v-2l3-3z"/></svg></button>
+      <button class="icon-btn" title="Messages" aria-label="Messages" onclick="go('messages')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></button>
+      <button class="icon-btn" title="Notifications" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16v-5a6 6 0 00-12 0v5l-2 2h16zM10 21a2 2 0 004 0"/></svg></button>
+      <div class="avatar topAvatar" id="meAvatar">?</div>
+    </div>
+  </div>
 
-  <main>
-    <header>
-      <div class="search">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input id="search" placeholder="Go to page" />
-        <span class="kbd">Ctrl K</span>
+  <div class="shell">
+    <aside>
+      <div class="bizSwitch" id="bizSwitch"></div>
+      <div class="sideBiz" id="sideBiz">Personal</div>
+      <nav class="nav">
+        <a data-page="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span>Home</span></a>
+        <a data-page="trends" onclick="go('trends')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 15l3-3 3 2 4-5"/></svg><span>Analytics</span></a>
+        <a data-page="products" onclick="go('products')"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Products</span></a>
+        <a data-page="payments" onclick="go('payments')"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h3"/></svg><span>Payments</span></a>
+        <a data-page="customers" onclick="go('customers')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14.5a6.5 6.5 0 013.5 5.5"/></svg><span>Customers</span></a>
+        <a data-page="websites" onclick="go('websites')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.6 3.7 5.8 3.7 9.5s-1.2 6.9-3.7 9.5c-2.5-2.6-3.7-5.8-3.7-9.5S9.5 5.1 12 2.5z"/></svg><span>Websites</span></a>
+        <a data-page="communities" onclick="go('communities')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span>Community</span><svg class="navEnd" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </nav>
+
+      <div class="sideLabel">Grow</div>
+      <nav class="nav">
+        <a data-page="ads" onclick="go('ads')"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 001 1h2l5 4V5L6 9H4a1 1 0 00-1 1z"/><path d="M16 8.5a5 5 0 010 7"/></svg><span>Ads</span></a>
+        <a data-page="affiliates" onclick="go('affiliates')"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Affiliates</span></a>
+        <a data-page="partners" onclick="go('partners')"><svg viewBox="0 0 24 24"><path d="M11 17l2 2a1 1 0 103-3M14 14l2.5 2.5a1 1 0 103-3l-3.88-3.88a3 3 0 00-4.24 0l-.88.88a1 1 0 11-3-3l2.81-2.81a5.79 5.79 0 017.06-.87l.47.28a2 2 0 001.42.25L21 4M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 103-3M3 4h8"/></svg><span>Partners</span></a>
+      </nav>
+
+      <div class="sideBottom">
+        <nav class="nav">
+          <a data-page="developer" onclick="go('developer')"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span>Developer</span></a>
+          <a data-page="settings" onclick="go('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Settings</span><svg class="navEnd" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></a>
+        </nav>
       </div>
-      <button class="icon-btn" title="Messages" onclick="go('messages')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-      </button>
-      <div class="me"><div class="avatar" id="meAvatar">?</div><div id="meName">...</div></div>
-    </header>
-    <div class="content" id="page"></div>
-  </main>
+    </aside>
+
+    <main>
+      <div class="content" id="page"></div>
+    </main>
+  </div>
 </div>
 
 <script>
@@ -406,8 +491,7 @@ async function start() {
   document.getElementById('loginErr').textContent = '';
   document.getElementById('login').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
-  document.getElementById('meName').textContent = me.display_name || me.username;
-  document.getElementById('meAvatar').textContent = initials(me.display_name || me.username);
+  renderShell();
   await refresh();
   go('home');
   setInterval(refresh, 8000);
@@ -424,6 +508,7 @@ async function refresh() {
     wallet = w.balances || wallet;
     bizList = (s.state && Array.isArray(s.state.businesses)) ? s.state.businesses : [];
     msgs = m.messages || [];
+    renderShell();
     if (page === 'home') render();
     if (page === 'messages') renderMessages();
   } catch (e) {
@@ -461,52 +546,146 @@ function render() {
   el.innerHTML = placeholderHtml(page);
 }
 
-// ---------- home ----------
+// ---------- home (Whop dashboard layout) ----------
+let selBiz = null; // null = nothing picked yet, -1 = personal, otherwise an index into bizList
 const ASSET_MARK = { usd: ['#2E7D32', 'USD'], btc: ['#F7931A', 'BTC'], gold: ['#D4AF37', 'AU'] };
-function assetRow(key, name, val) {
-  const [bg, txt] = ASSET_MARK[key];
-  return `
-    <div class="row hov">
-      <div style="display:flex; gap:14px; align-items:center;">
-        <div class="assetIcon" style="background:${bg};">${txt}</div><div>${name}</div>
-      </div>
-      <div class="num">${fmt(val)}</div>
-    </div>`;
+const ICON_DEPOSIT = '<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 20h16"/></svg>';
+const ICON_ACCEPT = '<svg viewBox="0 0 24 24"><circle cx="15" cy="7" r="3.5"/><path d="M3 17l4-2h4.5a2 2 0 010 4H8.5L4 18M15 12v2.5"/></svg>';
+const ICON_SEND = '<svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>';
+const ICON_CHECK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>';
+const ICON_CHEV = '<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const ICON_PLUS = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+const ICON_BOX = '<svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
+const ICON_PERSON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>';
+const FLAG_US = `<svg class="flag" viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="3" fill="#fff"/><g fill="#B22234"><rect y="0" width="40" height="2.15"/><rect y="4.3" width="40" height="2.15"/><rect y="8.6" width="40" height="2.15"/><rect y="12.9" width="40" height="2.15"/><rect y="17.2" width="40" height="2.15"/><rect y="21.5" width="40" height="2.15"/><rect y="25.8" width="40" height="2.15"/></g><rect width="16" height="15" fill="#3C3B6E"/></svg>`;
+const GLOBE_SVG = `<svg class="globe" viewBox="0 0 230 230" aria-hidden="true">
+  <defs>
+    <pattern id="globeDots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#8E8E93"/></pattern>
+    <radialGradient id="globeFade" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <mask id="globeMask"><circle cx="115" cy="115" r="112" fill="url(#globeFade)"/></mask>
+  </defs>
+  <circle cx="115" cy="115" r="112" fill="url(#globeDots)" mask="url(#globeMask)"/>
+</svg>`;
+const CHART_LINE = 'M0 80L36 66L73 72L108 57L146 61L182 47L219 53L256 58L293 42L329 48L368 36L404 43L441 29L477 30L515 21L551 21L588 27L624 30L661 16L698 22L735 9L771 15L808 18L844 7';
+const CHART_SVG = `<svg viewBox="0 0 844 190" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3A3D" stop-opacity=".55"/><stop offset="1" stop-color="#0E0E0E" stop-opacity="0"/></linearGradient></defs>
+  <path d="${CHART_LINE} L844 190 L0 190 Z" fill="url(#chartFill)"/>
+  <path d="${CHART_LINE}" fill="none" stroke="#7C7C80" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  <line x1="0" y1="189" x2="844" y2="189" stroke="#3A3A3D" stroke-width="2" stroke-dasharray="2 7" vector-effect="non-scaling-stroke"/>
+</svg>`;
+
+function bizTotal(b) { return Number(b.usd || 0) + Number(b.btc || 0) + Number(b.gold || 0); }
+function walletTotal() { return Number(wallet.usd || 0) + Number(wallet.btc || 0) + Number(wallet.gold || 0); }
+function bizInitial(b) { return String(b.initial || (b.name || 'B').charAt(0)).slice(0, 2).toUpperCase(); }
+function currentBiz() {
+  const i = selBiz == null ? (bizList.length ? 0 : -1) : selBiz;
+  return i >= 0 && bizList[i] ? bizList[i] : null;
 }
+function pickBiz(i) {
+  selBiz = i;
+  renderShell();
+  if (page === 'home') render();
+}
+
+// Business switcher, sidebar label and top-right avatar
+function renderShell() {
+  const biz = currentBiz();
+  const label = biz ? (biz.name || 'Business') : 'Personal';
+
+  const sw = document.getElementById('bizSwitch');
+  if (sw) {
+    sw.innerHTML = `
+      <div class="bizTile ${!biz ? 'on' : ''}" title="Personal" onclick="pickBiz(-1)" style="background:#1F1F22;">${ICON_PERSON}</div>
+      ${bizList.map((b, i) => `
+        <div class="bizTile ${biz === b ? 'on' : ''}" title="${esc(b.name || 'Business')}" onclick="pickBiz(${i})"
+          style="background:${esc(b.color || '#233663')}; color:${esc(b.textColor || '#5B8DF9')};">${esc(bizInitial(b))}</div>`).join('')}
+      <div class="bizTile add" title="New business" onclick="toast('Create a business in the phone app for now')">${ICON_PLUS}</div>`;
+  }
+
+  const sb = document.getElementById('sideBiz');
+  if (sb) sb.textContent = label;
+
+  const av = document.getElementById('meAvatar');
+  if (av) {
+    if (biz) {
+      av.textContent = bizInitial(biz);
+      av.style.background = biz.color || '#233663';
+      av.style.color = biz.textColor || '#5B8DF9';
+    } else {
+      av.textContent = me ? initials(me.display_name || me.username) : '?';
+      av.style.background = '#484A4F';
+      av.style.color = '#fff';
+    }
+  }
+
+  const s = document.getElementById('search');
+  if (s) s.placeholder = 'Search ' + label;
+}
+
 function homeHtml() {
-  const total = [wallet.usd, wallet.btc, wallet.gold, ...bizList.map(b => Number(b.usd || 0) + Number(b.btc || 0) + Number(b.gold || 0))]
-    .reduce((sum, n) => sum + Number(n || 0), 0);
-  const bizRows = bizList.map(b => `
-    <div class="row hov">
-      <div style="display:flex; gap:14px; align-items:center;">
-        <div class="avatar sq" style="width:42px;height:42px;font-size:17px;background:${esc(b.color || '#233663')}; color:${esc(b.textColor || '#5B8DF9')};">${esc(b.initial || 'B')}</div>
-        <div>${esc(b.name || 'Business')}</div>
-      </div>
-      <div class="num">${fmt(Number(b.usd || 0) + Number(b.btc || 0) + Number(b.gold || 0))}</div>
+  const biz = currentBiz();
+  const bal = biz || wallet;
+  const shown = biz ? bizTotal(biz) : walletTotal();
+  const label = biz ? (biz.name || 'Business') : 'Personal';
+
+  const assets = [{ key: 'usd', name: 'USD', val: bal.usd, flag: true }];
+  if (Number(bal.btc || 0) > 0) assets.push({ key: 'btc', name: 'Bitcoin', val: bal.btc });
+  if (Number(bal.gold || 0) > 0) assets.push({ key: 'gold', name: 'Gold', val: bal.gold });
+  const balRows = assets.map(a => `
+    <div class="balRow">
+      <div class="lhs">${a.flag ? FLAG_US : `<div class="assetIcon" style="background:${ASSET_MARK[a.key][0]};">${ASSET_MARK[a.key][1]}</div>`}<span>${a.name}</span></div>
+      <div class="amt"><span class="num">${fmt(a.val)}</span>${ICON_CHEV}</div>
     </div>`).join('');
+
   return `
-    <h1>Home</h1>
-    <div class="grid2">
-      <div class="card">
-        <div class="label">Total balance · All accounts</div>
-        <div class="big balance-figure">${rollBalanceHTML('home-total', total)}</div>
-        <div class="actions">
-          <div class="action" onclick="toast('Send from the phone app for now')"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>Send</div>
-          <div class="action" onclick="toast('Request from the phone app for now')"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>Request</div>
-          <div class="action" onclick="toast('Deposit from the phone app for now')"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 20h16"/></svg>Deposit</div>
-          <div class="action" onclick="toast('Transfer from the phone app for now')"><svg viewBox="0 0 24 24"><path d="M20 8H4"/><path d="M8 4L4 8l4 4"/><path d="M4 16h16"/><path d="M16 12l4 4-4 4"/></svg>Transfer</div>
+    <div class="homeGrid">
+      <div>
+        <div class="homeTop">
+          <div>
+            <div class="balLabel">Total balance · ${esc(label)}</div>
+            <div class="balFig balance-figure">${rollBalanceHTML('home-total', shown)}</div>
+          </div>
+          <div class="levelPill">
+            <div class="levelBox">${ICON_BOX}</div>
+            <div>
+              <div class="levelTitle">Level 0</div>
+              <div class="levelSub">Get 0% processing fee</div>
+            </div>
+            <svg class="levelRing" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke-width="3"/></svg>
+          </div>
+        </div>
+
+        <div class="chartWrap">${CHART_SVG}</div>
+
+        <div class="homeActs">
+          <button class="homeAct" onclick="toast('Deposit from the phone app for now')">${ICON_DEPOSIT}Deposit</button>
+          <button class="homeAct" onclick="toast('Accept from the phone app for now')">${ICON_ACCEPT}Accept</button>
+          <button class="homeAct" onclick="toast('Send from the phone app for now')">${ICON_SEND}Send</button>
+        </div>
+
+        <div class="econHead">
+          <div class="title">Economic Intelligence</div>
+          <span class="learnLink" onclick="toast('Coming soon')">Learn more</span>
+        </div>
+        <div class="econCard">${ICON_CHECK}<span>You’re all caught up.</span></div>
+      </div>
+
+      <div class="sideCards">
+        <div class="webCard">
+          <div class="cardTitle"><span>Websites</span>${ICON_CHEV}</div>
+          ${GLOBE_SVG}
+          <div class="webBody">
+            <div class="t">No website yet</div>
+            <div class="d">Create or import a website to take payments, see visitors, and increase sales</div>
+            <div class="add" onclick="toast('Add a website from the phone app for now')">${ICON_PLUS}Add a website</div>
+          </div>
+        </div>
+
+        <div class="balCard">
+          <div class="cardTitle"><span>Balances</span></div>
+          ${balRows}
         </div>
       </div>
-      <div class="card">
-        <div class="sectionTitle">Balances</div>
-        ${assetRow('usd', 'USD', wallet.usd)}
-        ${assetRow('btc', 'Bitcoin', wallet.btc)}
-        ${assetRow('gold', 'Gold', wallet.gold)}
-      </div>
-    </div>
-    <div class="card" style="margin-top: 20px;">
-      <div class="sectionTitle">Businesses</div>
-      ${bizRows || '<div class="muted" style="font-size:14px;">No businesses yet. Create one in the phone app for now.</div>'}
     </div>`;
 }
 
@@ -862,9 +1041,10 @@ function sendInvite() {
 }
 
 // ---------- coming soon ----------
+const PAGE_NAMES = { products: 'Products', payments: 'Payments', customers: 'Customers', websites: 'Websites', ads: 'Ads',
+  affiliates: 'Affiliates', partners: 'Partners', developer: 'Developer', invest: 'Invest' };
 function placeholderHtml(p) {
-  const names = { invest: 'Invest', partners: 'Partners', affiliates: 'Affiliates' };
-  return `<h1>${esc(names[p] || p)}</h1><div class="card hint">Coming soon.</div>`;
+  return `<h1>${esc(PAGE_NAMES[p] || p)}</h1><div class="card hint">Coming soon.</div>`;
 }
 
 // ---------- search ----------
